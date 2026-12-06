@@ -1,9 +1,12 @@
 package tn.esprit.autoloc.service;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import tn.esprit.autoloc.domain.Equipement;
 import tn.esprit.autoloc.domain.StatutVehicule;
 import tn.esprit.autoloc.domain.Vehicule;
+import tn.esprit.autoloc.repository.IEquipementRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
 import java.util.List;
@@ -13,7 +16,7 @@ import java.util.List;
 public class VehiculeServiceImpl implements IVehiculeService {
 
     private final IVehiculeRepository vehiculeRepository;
-
+    private final IEquipementRepository equipementRepository;
     public List<Vehicule> findAll() { return vehiculeRepository.findAll(); }
 
     public Vehicule findById(Long id) {
@@ -38,5 +41,29 @@ public class VehiculeServiceImpl implements IVehiculeService {
 
     public List<Vehicule> findByStatut(StatutVehicule statut) {
         return vehiculeRepository.findByStatut(statut);
+    }
+
+    @Override
+    @Transactional
+    public Vehicule affecterEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule v = findById(idVehicule);
+        Equipement e = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new RuntimeException("Equipement introuvable : " + idEquipement));
+        if (!v.getEquipements().contains(e)) {
+            v.getEquipements().add(e);
+            e.getVehicules().add(v);
+        }
+        return vehiculeRepository.save(v);
+    }
+
+    @Override
+    @Transactional
+    public Vehicule desaffecterEquipement(Long idVehicule, Long idEquipement) {
+        Vehicule v = findById(idVehicule);
+        Equipement e = equipementRepository.findById(idEquipement)
+                .orElseThrow(() -> new RuntimeException("Equipement introuvable : " + idEquipement));
+        v.getEquipements().remove(e);
+        e.getVehicules().remove(v);
+        return vehiculeRepository.save(v);
     }
 }

@@ -33,4 +33,9 @@ public class AgenceController {
         service.delete(id);
         return ResponseEntity.ok("Agence supprimée");
     }
+
+    @PostMapping("/avec-vehicules")
+    public ResponseEntity<Agence> ajouterAvecVehicules(@RequestBody Agence agence) {
+        return ResponseEntity.ok(service.ajouterAgenceEtAffecterVehicules(agence));
+    }
 }

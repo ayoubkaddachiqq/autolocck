@@ -33,4 +33,14 @@ public class EmployeController {
         service.delete(id);
         return ResponseEntity.ok("Employe supprimé");
     }
+
+    @PutMapping("/{idEmploye}/desaffecter")
+    public ResponseEntity<Employe> desaffecter(@PathVariable Long idEmploye) {
+        return ResponseEntity.ok(service.desaffecterEmploye(idEmploye));
+    }
+
+    @PutMapping("/{idEmploye}/affecter/{idAgence}")
+    public ResponseEntity<Employe> affecter(@PathVariable Long idEmploye, @PathVariable Long idAgence) {
+        return ResponseEntity.ok(service.affecterEmploye(idEmploye, idAgence));
+    }
 }

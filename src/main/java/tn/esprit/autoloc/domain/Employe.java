@@ -1,4 +1,5 @@
 package tn.esprit.autoloc.domain;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -11,10 +12,12 @@ public class Employe {
     private Long idEmploye;
     private String nom;
     private String prenom;
+
     @Enumerated(EnumType.STRING)
     private RoleEmploye role;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "agence_id")
+    @JsonIgnoreProperties({"vehicules", "employes", "hibernateLazyInitializer", "handler"})
     private Agence agence;
 }

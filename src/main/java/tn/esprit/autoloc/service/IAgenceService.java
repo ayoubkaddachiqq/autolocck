@@ -10,4 +10,5 @@ public interface IAgenceService {
     Agence save(Agence a);
     Agence update(Long id, Agence a);
     void delete(Long id);
+    Agence ajouterAgenceEtAffecterVehicules(Agence agence);
 }

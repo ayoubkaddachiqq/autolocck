@@ -10,4 +10,6 @@ public interface IEmployeService {
     Employe save(Employe e);
     Employe update(Long id, Employe e);
     void delete(Long id);
+    Employe desaffecterEmploye(Long idEmploye);
+    Employe affecterEmploye(Long idEmploye, Long idAgence);
 }
