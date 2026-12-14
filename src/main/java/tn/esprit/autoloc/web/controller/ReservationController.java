@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
 import tn.esprit.autoloc.service.IReservationService;
+import tn.esprit.autoloc.web.dto.ReservationResponseDto;
 
 import java.util.List;
 
@@ -15,8 +16,14 @@ public class ReservationController {
     private final IReservationService service;
 
     @GetMapping
-    public ResponseEntity<List<Reservation>> getAll() { return ResponseEntity.ok(service.findAll()); }
+    public ResponseEntity<List<ReservationResponseDto>> getAll() {
+        return ResponseEntity.ok(service.findAllDto());
+    }
 
+    @GetMapping("/client/{idClient}")
+    public ResponseEntity<List<ReservationResponseDto>> getByClient(@PathVariable Long idClient) {
+        return ResponseEntity.ok(service.findByClientDto(idClient));
+    }
     @GetMapping("/{id}")
     public ResponseEntity<Reservation> getById(@PathVariable Long id) { return ResponseEntity.ok(service.findById(id)); }
 

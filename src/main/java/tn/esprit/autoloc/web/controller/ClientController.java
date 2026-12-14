@@ -1,10 +1,14 @@
 package tn.esprit.autoloc.web.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Client;
 import tn.esprit.autoloc.service.IClientService;
+import tn.esprit.autoloc.web.dto.ClientRequestDto;
+import tn.esprit.autoloc.web.dto.ClientResponseDto;
 
 import java.util.List;
 
@@ -17,12 +21,15 @@ public class ClientController {
     @GetMapping
     public ResponseEntity<List<Client>> getAll() { return ResponseEntity.ok(service.findAll()); }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Client> getById(@PathVariable Long id) { return ResponseEntity.ok(service.findById(id)); }
-
     @PostMapping
-    public ResponseEntity<Client> create(@RequestBody Client c) { return ResponseEntity.ok(service.save(c)); }
+    public ResponseEntity<ClientResponseDto> create(@Valid @RequestBody ClientRequestDto dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.create(dto));
+    }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<ClientResponseDto> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getById(id));
+    }
     @PutMapping("/{id}")
     public ResponseEntity<Client> update(@PathVariable Long id, @RequestBody Client c) {
         return ResponseEntity.ok(service.update(id, c));
