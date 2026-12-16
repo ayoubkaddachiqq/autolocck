@@ -2,20 +2,32 @@ package tn.esprit.autoloc.service;
 
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.domain.Agence;
 import tn.esprit.autoloc.domain.Vehicule;
 import tn.esprit.autoloc.repository.IAgenceRepository;
 import tn.esprit.autoloc.repository.IVehiculeRepository;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class AgenceServiceImpl implements IAgenceService {
     private final IAgenceRepository repo;
     private final IVehiculeRepository vehiculeRepository;
+    private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+
+    @Scheduled(fixedDelay = 120000)
+    public void suivreNombreAgences() {
+        List<Agence> agences = repo.findAll();
+        log.info("[Suivi] Nombre total d'agences enregistrées : {}", agences.size());
+        log.info("[Suivi] Date et heure de la vérification : {}", LocalDateTime.now().format(FORMAT));
+    }
     public List<Agence> findAll() { return repo.findAll(); }
     public Agence findById(Long id) {
         return repo.findById(id).orElseThrow(() -> new RuntimeException("Agence introuvable : " + id));
