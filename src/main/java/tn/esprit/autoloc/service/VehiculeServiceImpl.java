@@ -23,21 +23,21 @@ public class VehiculeServiceImpl implements IVehiculeService {
     private final IVehiculeRepository vehiculeRepository;
     private final IEquipementRepository equipementRepository;
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-    @Scheduled(initialDelay = 5000, fixedRate = 60000)
-    public void actualiserEtatVehicules() {
-        List<Vehicule> vehicules = vehiculeRepository.findAll();
-        log.info("[Actualisation] Nombre total de véhicules enregistrés : {}", vehicules.size());
-        log.info("[Actualisation] Date et heure : {}", LocalDateTime.now().format(FORMAT));
-    }
-    @Scheduled(cron = ":0 0 9 * * MON")
-    public void genererRapportVehicules() {
-        List<Vehicule> vehicules = vehiculeRepository.findAll();
-        int total = vehicules.size();
-        log.info("===== RAPPORT HEBDOMADAIRE DES VÉHICULES =====");
-        log.info("Nombre total de véhicules : {}", total);
-        log.info("Rapport généré le : {}", LocalDateTime.now().format(FORMAT));
-        log.info("==============================================");
-    }
+//    @Scheduled(initialDelay = 5000, fixedRate = 60000)
+//    public void actualiserEtatVehicules() {
+//        List<Vehicule> vehicules = vehiculeRepository.findAll();
+//        log.info("[Actualisation] Nombre total de véhicules enregistrés : {}", vehicules.size());
+//        log.info("[Actualisation] Date et heure : {}", LocalDateTime.now().format(FORMAT));
+//    }
+//    @Scheduled(cron = ":0 0 9 * * MON")
+//    public void genererRapportVehicules() {
+//        List<Vehicule> vehicules = vehiculeRepository.findAll();
+//        int total = vehicules.size();
+//        log.info("===== RAPPORT HEBDOMADAIRE DES VÉHICULES =====");
+//        log.info("Nombre total de véhicules : {}", total);
+//        log.info("Rapport généré le : {}", LocalDateTime.now().format(FORMAT));
+//        log.info("==============================================");
+//    }
 
 
     public List<Vehicule> findAll() { return vehiculeRepository.findAll(); }

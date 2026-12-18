@@ -22,12 +22,12 @@ public class AgenceServiceImpl implements IAgenceService {
     private final IVehiculeRepository vehiculeRepository;
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
 
-    @Scheduled(fixedDelay = 120000)
-    public void suivreNombreAgences() {
-        List<Agence> agences = repo.findAll();
-        log.info("[Suivi] Nombre total d'agences enregistrées : {}", agences.size());
-        log.info("[Suivi] Date et heure de la vérification : {}", LocalDateTime.now().format(FORMAT));
-    }
+//    @Scheduled(fixedDelay = 120000)
+//    public void suivreNombreAgences() {
+//        List<Agence> agences = repo.findAll();
+//        log.info("[Suivi] Nombre total d'agences enregistrées : {}", agences.size());
+//        log.info("[Suivi] Date et heure de la vérification : {}", LocalDateTime.now().format(FORMAT));
+//    }
     public List<Agence> findAll() { return repo.findAll(); }
     public Agence findById(Long id) {
         return repo.findById(id).orElseThrow(() -> new RuntimeException("Agence introuvable : " + id));
